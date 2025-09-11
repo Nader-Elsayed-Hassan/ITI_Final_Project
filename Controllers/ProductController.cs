@@ -27,14 +27,6 @@ namespace Final_project.Controllers
         [HttpPost]
         public IActionResult Create(Product product)
         {
-            var existEmail = db.Products.FirstOrDefault(e => e.ImagePath == product.ImagePath);
-            if (existEmail is not null)
-            {
-                ModelState.AddModelError("", "Path Already Exist");
-                ViewBag.Categories = new SelectList(db.Categories, "Id", "Name");
-                return View();
-            }
-
             ModelState.Remove("Category");
             if (product != null && ModelState.IsValid)
             {
@@ -42,7 +34,6 @@ namespace Final_project.Controllers
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-
             ModelState.AddModelError("", "All Field Required");
             ViewBag.Categories = new SelectList(db.Categories, "Id", "Name");
             return View();

@@ -11,7 +11,7 @@ namespace Final_project.Models
         public decimal Price { get; set; }
         public string Description { get; set; }
         public int Quantity { get; set; }
-        public string ImagePath { get; set; } = "/images/scooter.jpg";
+        public string? ImagePath { get; set; }
         public virtual ICollection<User> Users { get; set; } = new List<User>();
         public virtual Category Category { get; set; }
         [ForeignKey("Category")]
