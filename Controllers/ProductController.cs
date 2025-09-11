@@ -42,7 +42,7 @@ namespace Final_project.Controllers
         public IActionResult Edit(int id)
         {
             var product = db.Products.Find(id);
-            ViewBag.Categories = new SelectList(db.Categories, "Id", "Name");
+            ViewBag.Categories = new SelectList(db.Categories, "Id", "Name", product.CategoryId);
             return View(product);
         }
         [HttpPost]
@@ -51,12 +51,12 @@ namespace Final_project.Controllers
             ModelState.Remove("Category");
             if (product != null && ModelState.IsValid)
             {
-                db.Products.Update(product);
+                db.Update(product);
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
             ModelState.AddModelError("", "All Field Required");
-            ViewBag.Categories = new SelectList(db.Categories, "Id", "Name");
+            ViewBag.Categories = new SelectList(db.Categories, "Id", "Name", product.CategoryId);
             return View(product);
         }
         public IActionResult Delete(int id)
